@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Records{% endblock %}
+
+{% block content %}
+
+<h1>Records</h1>
+
+<!-- Create New Record Button -->
+<a href="/records/new" class="create-btn" style="display:inline-block; margin-bottom: 25px;">
+    Create New Record
+</a>
+
+<!-- Flash messages -->
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div class="flash-box">
+      {% for message in messages %}
+        <p>{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- RECORDS LIST -->
+<div class="records-container">
+
+    {% for record in records %}
+    <div class="record-card">
+        <h3>{{ record.title }}</h3>
+        <p class="desc">{{ record.description }}</p>
+
+        <p class="date">Created: {{ record.created_at }}</p>
+
+        <div class="buttons">
+            <a href="/records/{{ record.id }}/edit" class="edit-btn">Edit</a>
+            <a href="/records/{{ record.id }}/delete" class="delete-btn">Delete</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    .flash-box {
+        background: #d6c4ff;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        color: #3a2270;
+        font-weight: bold;
+    }
+
+    /* Container for all cards */
+    .records-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 70%;
+        margin: 0 auto;
+    }
+
+    /* Card styling */
+    .record-card {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: left;
+        box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .record-card h3 {
+        margin-top: 0;
+        color: #4a1f77;
+    }
+
+    .desc {
+        color: #333;
+        margin: 8px 0;
+    }
+
+    .date {
+        color: #6b6b6b;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    /* Buttons inside cards */
+    .buttons a {
+        text-decoration: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-weight: bold;
+        margin-right: 10px;
+    }
+
+    .edit-btn {
+        background-color: #7d42b1;
+        color: white;
+    }
+
+    .edit-btn:hover {
+        background-color: #9c63d6;
+    }
+
+    .delete-btn {
+        background-color: #c0392b;
+        color: white;
+    }
+
+    .delete-btn:hover {
+        background-color: #e74c3c;
+    }
+</style>
+
+{% endblock %}

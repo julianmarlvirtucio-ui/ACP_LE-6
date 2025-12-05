@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #dbccee;
+
+
+
+        }
+
+        /* NAVIGATION BAR */
+        nav {
+            background-color: #5a2d82; /* Violet */
+            padding: 15px 0;
+            text-align: center;
+        }
+
+        nav a, nav button {
+            color: white;
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* CREATE BUTTON STYLE */
+        .create-btn {
+            background-color: #7d42b1; /* Lighter violet */
+            padding: 10px 18px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .create-btn:hover {
+            background-color: #9a5edf;
+        }
+
+        .content {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+    <a href="/about">About</a>
+
+    <!-- View Records -->
+    <a href="/records">
+        <button class="create-btn">View Records</button>
+    </a>
+
+    <!-- Create Record -->
+    <a href="/records/new">
+        <button class="create-btn">Create Record</button>
+    </a>
+</nav>
+
+    <!-- PAGE CONTENT -->
+    <div class="content">
+        {% block content %}{% endblock %}
+
+
+
+
+
+

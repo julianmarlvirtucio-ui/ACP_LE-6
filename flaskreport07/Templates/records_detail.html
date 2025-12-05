@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %} Record Details {% endblock %}
+
+
+
+
+{# for comment #}
+<!--Html Comment-->
+{% block content %}
+
+
+<h1>{{ record.title }}</h1>
+
+
+{% if record.content %}
+<p>{{ record.content }}</p>
+<p>Created: <strong> {{ record.created_at }}</strong></p>
+{% else %}
+<p><em>No Content</em></p>
+{% endif %}
+<p><a href="{{ url_for('list_records') }}">--Back to all records.</a></p>
+
+
+{% endblock %}

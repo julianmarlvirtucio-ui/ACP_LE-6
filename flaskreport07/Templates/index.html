@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+
+{% block title %} Home - Flask Report {% endblock %}
+
+
+{% block content %}
+    <h1>Report Management</h1>
+    <p>Welcome to Flask Reports Management - your personal record keeper!</p>
+    <p><a href="{{ url_for('about') }}">Learn more about this app</a></p>
+{% endblock %}

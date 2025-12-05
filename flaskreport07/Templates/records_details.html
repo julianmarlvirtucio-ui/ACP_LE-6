@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ record['title'] }}{% endblock %}
+
+{% block content %}
+  <h2>{{ record['title'] }}</h2>
+  <p>{{ record['content'] }}</p>
+  <p><small>Created: {{ record['created_at'] }}</small></p>
+
+  <p>
+    <a href="{{ url_for('edit_record', id=record['id']) }}">Edit</a>
+  </p>
+
+  <form action="{{ url_for('delete_record', id=record['id']) }}" method="post">
+    <button type="submit">Delete</button>
+  </form>
+
+  <p><a href="{{ url_for('list_records') }}">Back to list</a></p>
+{% endblock %}
